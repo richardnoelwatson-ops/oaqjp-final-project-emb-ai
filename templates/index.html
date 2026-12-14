@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Emotion Detector</title>
+
+    <script src="{{ url_for('static', filename='mywebscript.js') }}">
+    </script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px #dddddd;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            font-size: 16px;
+            border: 1px solid #aaaaaa;
+            border-radius: 4px;
+        }
+
+        button {
+            background-color: #0f62fe;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            margin-top: 15px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        #system_response {
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <h1>Emotion Detector</h1>
+
+        <label for="textToAnalyze">
+            Please enter the text to be analyzed:
+        </label>
+
+        <br><br>
+
+        <textarea
+            id="textToAnalyze"
+            rows="5"
+            placeholder="Enter your text here...">
+        </textarea>
+
+        <button onclick="RunSentimentAnalysis()">
+            Run Emotion Detection
+        </button>
+
+        <h2>Result of the Analysis</h2>
+
+        <div id="system_response" aria-live="polite"></div>
+
+    </div>
+</body>
+</html>
